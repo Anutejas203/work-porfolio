@@ -1,0 +1,722 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Anushree K · Six Months in HDEP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: one calm scroll. Hero with a quiet network, then trajectory graph, learned, contributed, before Daimler, pivot, next. Content first, motion second. */
+:root {
+  --bg: #EFF3F8;
+  --surface: #FFFFFF;
+  --ink: #0F1B2D;
+  --muted: #566679;
+  --line: #D3DCE8;
+  --accent: #2457D6;
+  --accent-soft: #DCE6FB;
+  --warm: #A85F08;
+  --warm-soft: #F8E7CF;
+  --live: #1E8E4E;
+  --live-soft: #D8F1E2;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A111C; --surface: #121C2B; --ink: #E7EDF6; --muted: #93A3B8; --line: #243349;
+    --accent: #7BA3FF; --accent-soft: #1A2A4A; --warm: #F0B25A; --warm-soft: #3A2C14;
+    --live: #5FD08A; --live-soft: #123524;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A111C; --surface: #121C2B; --ink: #E7EDF6; --muted: #93A3B8; --line: #243349;
+  --accent: #7BA3FF; --accent-soft: #1A2A4A; --warm: #F0B25A; --warm-soft: #3A2C14;
+  --live: #5FD08A; --live-soft: #123524;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--bg); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+.wrap { max-width: 1040px; margin: 0 auto; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
+.nav .wrap { display: flex; gap: 22px; overflow-x: auto; padding: 12px 0; scrollbar-width: none; }
+.nav .wrap::-webkit-scrollbar { display: none; }
+.nav a { text-decoration: none; font-size: 14px; color: var(--muted); white-space: nowrap; padding: 2px 0; border-bottom: 2px solid transparent; }
+.nav a:hover, .nav a:focus-visible { color: var(--ink); border-bottom-color: var(--accent); outline: none; }
+
+/* hero */
+.hero { position: relative; padding: 72px 0 64px; overflow: hidden; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .wrap { position: relative; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 700; letter-spacing: 0.03em; }
+.hero h2 { font-size: clamp(2.4rem, 7.5vw, 4.8rem); font-weight: 700; color: var(--accent); margin-top: 8px; }
+.hero .sub { font-family: var(--font-display); font-size: clamp(1rem, 2.2vw, 1.2rem); font-weight: 500; color: var(--muted); margin-top: 14px; }
+.hero .lead { margin-top: 22px; max-width: 52ch; font-size: clamp(1.05rem, 2.4vw, 1.25rem); color: var(--muted); }
+.hero .meta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+.pill { font-family: var(--font-mono); font-size: 12px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); }
+.pill.live { color: var(--live); background: var(--live-soft); border-color: transparent; }
+
+section { padding: 56px 0; border-top: 1px solid var(--line); }
+.sec-head { display: grid; gap: 10px; margin-bottom: 32px; max-width: 62ch; }
+.sec-head h2 { font-size: clamp(1.8rem, 4.4vw, 2.7rem); }
+.sec-head p { color: var(--muted); }
+
+/* growth */
+.chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; }
+.chart-card svg { width: 100%; height: auto; display: block; overflow: visible; }
+.axis-t { fill: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+.grid-l { stroke: var(--line); stroke-width: 1; }
+.pt { cursor: pointer; outline: none; }
+.pt circle.dot { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; transition: r .2s; }
+.pt.proj circle.dot { stroke: var(--warm); stroke-dasharray: 3 3; }
+.pt:hover circle.dot, .pt:focus-visible circle.dot, .pt.on circle.dot { r: 8; fill: var(--accent); }
+.pt.proj:hover circle.dot, .pt.proj:focus-visible circle.dot, .pt.proj.on circle.dot { fill: var(--warm); }
+.pt.now circle.dot { stroke: var(--live); }
+.pt.now:hover circle.dot, .pt.now:focus-visible circle.dot, .pt.now.on circle.dot { fill: var(--live); }
+.pt:focus-visible .ring { stroke: var(--ink); }
+.ring { fill: none; stroke: transparent; stroke-width: 2; }
+.readout { display: flex; flex-direction: column; gap: 10px; min-width: 0; border-left: 1px solid var(--line); padding-left: 24px; }
+.readout h3 { font-size: 1.3rem; }
+.readout .ro-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.readout .score { font-family: var(--font-display); font-size: 3rem; font-weight: 700; color: var(--accent); line-height: 1; }
+.readout .score small { font-size: 1rem; color: var(--muted); font-weight: 500; }
+.readout.proj .score { color: var(--warm); }
+.readout p { color: var(--muted); font-size: 15px; }
+.chart-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+/* learned timeline */
+.rail { position: relative; display: grid; gap: 20px; padding-left: 36px; }
+.rail::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+.rail::after { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: var(--accent); transform-origin: top; }
+.rail.play::after { animation: grow 1.6s ease both; }
+.m { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; display: grid; gap: 10px; }
+.m::before { content: ""; position: absolute; left: -32px; top: 24px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.m.now::before { border-color: var(--warm); background: var(--warm); }
+.m-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.m h3 { font-size: 1.25rem; }
+.m ul { margin: 0; padding-left: 18px; color: var(--muted); display: grid; gap: 4px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tag { font-family: var(--font-mono); font-size: 11px; padding: 3px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+
+/* contributed */
+.contrib { display: grid; gap: 14px; }
+.c { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 8px 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+.c h3 { font-size: 1.2rem; margin-bottom: 6px; }
+.c p { color: var(--muted); font-size: 15px; }
+.status { font-family: var(--font-mono); font-size: 12px; padding: 4px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; justify-self: end; }
+.status.now { background: var(--warm-soft); color: var(--warm); }
+
+/* before */
+.split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.card h3 { font-size: 1.35rem; }
+.card p, .card li { color: var(--muted); font-size: 15px; }
+.card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.projects { display: grid; gap: 12px; align-content: start; }
+.proj-card { border: 1.5px dashed var(--line); border-radius: 12px; padding: 18px 20px; display: grid; gap: 4px; min-width: 0; }
+.proj-card h3 { font-size: 1.05rem; }
+.proj-card p { color: var(--muted); font-size: 14px; }
+
+/* pivot */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pv { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 12px; align-content: start; }
+.pv p { font-size: 15px; color: var(--muted); display: grid; gap: 2px; }
+.pv b { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); font-weight: 500; }
+.pv b.t { color: var(--accent); }
+.cmp { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+.cmp table { width: 100%; border-collapse: collapse; min-width: 560px; }
+.cmp th, .cmp td { text-align: left; padding: 14px 18px; vertical-align: top; border-bottom: 1px solid var(--line); font-size: 15px; }
+.cmp tr:last-child td { border-bottom: 0; }
+.cmp th { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cmp th.t { color: var(--accent); }
+.cmp td:first-child { font-weight: 600; width: 14%; }
+.cmp td { color: var(--muted); }
+.cmp td:first-child { color: var(--ink); }
+.net-title { margin: 44px 0 16px; font-size: 1.3rem; }
+.net { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(40px, 12vw, 160px); align-items: start; }
+.net-col { display: grid; gap: 10px; position: relative; z-index: 1; }
+.net-col .mono { margin-bottom: 4px; }
+.chip { font: inherit; text-align: left; font-size: 14px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; cursor: default; min-width: 0; }
+.chip:hover, .chip:focus-visible, .chip.on { border-color: var(--accent); outline: none; }
+.net svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 0; }
+.lnk { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: .35; transition: opacity .2s; }
+.net.hov .lnk { opacity: .08; }
+.net.hov .lnk.on { opacity: 1; stroke-width: 2; }
+.net.play .lnk { stroke-dasharray: 1; animation: draw 1.4s ease both; }
+
+/* next */
+.next-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 10px; align-content: start; }
+.step.now { border-color: var(--warm); }
+.step h3 { font-size: 1.15rem; }
+.step p { color: var(--muted); font-size: 15px; }
+.explore { margin-top: 14px; background: var(--accent-soft); border-radius: 12px; padding: 26px; display: grid; gap: 10px; }
+.explore h3 { font-size: 1.4rem; }
+.explore p { max-width: 62ch; }
+.explore .mono { color: var(--accent); }
+footer { border-top: 1px solid var(--line); padding: 44px 0 64px; display: grid; gap: 6px; }
+footer h2 { font-size: 1.8rem; }
+footer p { color: var(--muted); }
+
+/* skills */
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.card ul.sk { list-style: none; padding-left: 0; gap: 10px; }
+.sk li { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--ink); font-size: 15px; }
+.sk .nm small { display: block; color: var(--muted); font-size: 12px; }
+.sk .rt { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.meter { display: inline-flex; gap: 3px; }
+.meter i { width: 14px; height: 6px; border-radius: 3px; background: var(--line); }
+.meter.l1 i:nth-child(-n+1), .meter.l2 i:nth-child(-n+2), .meter.l3 i { background: var(--accent); }
+.lv { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.legend { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+/* where I started */
+.journey { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.hands { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.hand { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; align-content: start; }
+.hand b { font-family: var(--font-display); font-size: 1rem; font-weight: 600; }
+.hand span { color: var(--muted); font-size: 13px; }
+.proj-card { border: 1px solid var(--line); background: var(--surface); gap: 8px; }
+.proj-card h3 { justify-self: start; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 6px; font-size: 1rem; }
+.proj-card .mono { font-size: 11px; }
+
+/* stories */
+.stories { display: grid; gap: 14px; margin-top: 32px; }
+.story { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 24px 26px; display: grid; gap: 12px; }
+.story.warm { border-left-color: var(--warm); }
+.story h3 { font-size: 1.3rem; }
+.story p { color: var(--muted); max-width: 78ch; }
+.top-link { margin-top: 10px; justify-self: start; color: var(--accent); font-family: var(--font-mono); font-size: 13px; text-decoration: none; }
+.top-link:hover, .top-link:focus-visible { text-decoration: underline; }
+@media (max-width: 980px) {
+  .skills, .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* motion */
+.rv.play { animation: rise .7s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.cur { position: fixed; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 1px solid var(--accent); border-radius: 50%; opacity: .3; pointer-events: none; z-index: 50; transition: width .2s, height .2s, margin .2s, opacity .2s; }
+.cur.big { width: 26px; height: 26px; margin: -13px 0 0 -13px; opacity: .22; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rv.play, .rail.play::after, .net.play .lnk, .gpath.play, .garea.play, .gproj.play { animation: none !important; }
+}
+.gpath { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.gpath.play { stroke-dasharray: 1; animation: draw 1.8s ease both; }
+.garea { fill: var(--accent); opacity: .1; }
+.garea.play { animation: fade 1.8s ease both; }
+.gproj { fill: none; stroke: var(--warm); stroke-width: 3; stroke-dasharray: 6 7; stroke-linecap: round; }
+.gproj.play { animation: fade 2.2s ease both; }
+
+@media (max-width: 760px) {
+  .three { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding: 48px 0 44px; }
+  section { padding: 44px 0; }
+  .chart-card { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  .readout { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 18px; }
+  .c { grid-template-columns: minmax(0, 1fr); }
+  .status { justify-self: start; }
+  .split, .next-grid, .skills, .journey { grid-template-columns: minmax(0, 1fr); }
+  .story { padding: 18px; }
+  .rail { padding-left: 30px; }
+  .m::before { left: -26px; }
+  .m { padding: 16px 18px; }
+}
+</style>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#home">Home</a>
+    <a href="#skills">Skills</a>
+    <a href="#started">Where I started</a>
+    <a href="#growth">Growth</a>
+    <a href="#learned">Learned and delivered</a>
+    <a href="#impact">College to company</a>
+    <a href="#pivot">Aircraft to truck</a>
+    <a href="#next">Goals</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <canvas id="net-bg" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1 class="rv play">ANUSHREE K</h1>
+    <h2 class="rv play">Daimler Truck</h2>
+    <p class="sub rv play">Six months in HDEP</p>
+    <p class="lead rv play">From campus to the shop floor of heavy-duty engines. I'm an aeronautical engineer learning how a truck engine is defined, drawn, validated and approved, and enjoying every step of it.</p>
+    <div class="meta rv play">
+      <span class="pill">Aeronautical engineer</span>
+      <span class="pill">Graduate to professional</span>
+      <span class="pill live">Month 5 · in progress</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="skills">
+  <div class="sec-head rv">
+    <p class="mono">What I bring</p>
+    <h2>My skill set, honestly rated</h2>
+    <p>A fresh graduate's toolkit, with room to grow. Each level says where I stand today.</p>
+  </div>
+  <div class="skills">
+    <article class="card rv">
+      <h3>Technology</h3>
+      <ul class="sk">
+        <li><span class="nm">Heavy-duty engines</span><span class="rt"><span class="meter l1" aria-hidden="true"><i></i><i></i><i></i></span><span class="lv">Beginner</span></span></li>
+        <li><span class="nm">Jet engines</span><span class="rt"><span class="meter l2" aria-hidden="true"><i></i><i></i><i></i></span><span class="lv">Intermediate</span></span></li>
+      </ul>
+    </article>
+    <article class="card rv">
+      <h3>Mechanical design</h3>
+      <ul class="sk">
+        <li><span class="nm">Sheet metal</span><span class="rt"><span class="meter l3" aria-hidden="true"><i></i><i></i><i></i></span><span class="lv">Practitioner</span></span></li>
+        <li><span class="nm">Piping</span><span class="rt"><span class="meter l1" aria-hidden="true"><i></i><i></i><i></i></span><span class="lv">Basic</span></span></li>
+        <li><span class="nm">Casting</span><span class="rt"><span class="meter l1" aria-hidden="true"><i></i><i></i><i></i></span><span class="lv">Beginner</span></span></li>
+      </ul>
+    </article>
+    <article class="card rv">
+      <h3>Engineering methods</h3>
+      <ul class="sk">
+        <li><span class="nm">DFM</span><span class="rt"><span class="meter l1" aria-hidden="true"><i></i><i></i><i></i></span><span class="lv">Basic</span></span></li>
+        <li><span class="nm">GD&amp;T</span><span class="rt"><span class="meter l1" aria-hidden="true"><i></i><i></i><i></i></span><span class="lv">Basic</span></span></li>
+        <li><span class="nm">Problem-solving analysis</span><span class="rt"><span class="lv">Why-why analysis</span></span></li>
+      </ul>
+    </article>
+    <article class="card rv">
+      <h3>Engineering tools</h3>
+      <ul class="sk">
+        <li><span class="nm">CAD modeling<small>NX, CATIA V5, PTC Creo, SolidWorks</small></span><span class="rt"><span class="meter l2" aria-hidden="true"><i></i><i></i><i></i></span><span class="lv">Intermediate</span></span></li>
+        <li><span class="nm">PLATON</span><span class="rt"><span class="meter l2" aria-hidden="true"><i></i><i></i><i></i></span><span class="lv">Intermediate</span></span></li>
+        <li><span class="nm">CFD analysis<small>Ansys Fluent, HyperMesh</small></span><span class="rt"><span class="meter l1" aria-hidden="true"><i></i><i></i><i></i></span><span class="lv">Basic</span></span></li>
+        <li><span class="nm">FEA analysis<small>Ansys</small></span><span class="rt"><span class="meter l1" aria-hidden="true"><i></i><i></i><i></i></span><span class="lv">Basic</span></span></li>
+      </ul>
+    </article>
+    <article class="card rv">
+      <h3>Soft skills</h3>
+      <div class="chips">
+        <span class="tag">Stakeholder management</span><span class="tag">Cross-functional collaboration</span><span class="tag">Vendor and supplier coordination</span><span class="tag">Effective communication</span>
+      </div>
+    </article>
+    <article class="card rv">
+      <h3>Also in my toolkit</h3>
+      <div class="chips">
+        <span class="tag">Fusion 360</span><span class="tag">Python</span><span class="tag">MATLAB</span><span class="tag">Simulink</span><span class="tag">STK</span><span class="tag">Composite layup</span>
+      </div>
+    </article>
+  </div>
+  <p class="legend rv">Levels: Basic / Beginner (just started) → Intermediate (working comfortably) → Practitioner (regular hands-on use).</p>
+</section>
+
+<section id="started">
+  <div class="sec-head rv">
+    <p class="mono">Where I started</p>
+    <h2>From college to my first engine</h2>
+    <p>Every stop on the way added a tool I now use at Daimler Truck.</p>
+  </div>
+  <div class="journey">
+    <article class="step rv">
+      <span class="mono">Oct–Nov 2023</span>
+      <h3>GTTC Bengaluru</h3>
+      <p>Intern. Learned Siemens NX modeling, assembly design and technical drawings.</p>
+    </article>
+    <article class="step rv">
+      <span class="mono">College</span>
+      <h3>Dr. Ambedkar Institute of Technology</h3>
+      <p>Aeronautical projects in CATIA V5 and ANSYS Fluent, plus a research publication.</p>
+    </article>
+    <article class="step rv">
+      <span class="mono">Feb 2025</span>
+      <h3>Okulo Aerospace</h3>
+      <p>Design intern. UAV models, GD&amp;T drawings and hot wire foam cutting G-code.</p>
+    </article>
+    <article class="step now rv">
+      <span class="mono" style="color:var(--warm)">Now</span>
+      <h3>Daimler Truck · HDEP</h3>
+      <p>Engine components, PLATON, KEM and homologation drawings.</p>
+    </article>
+  </div>
+
+  <h3 class="net-title rv">Research and projects</h3>
+  <div class="split">
+    <article class="card rv">
+      <span class="mono">Publication · ResearchGate</span>
+      <h3>Electrohydrodynamic propulsion in wing configurations</h3>
+      <p>An investigation into applying electrohydrodynamic (EHD) propulsion principles to wing configurations, looking at how electrically induced airflow interacts with aerodynamic performance.</p>
+      <p class="mono" style="margin-top:4px">My contribution</p>
+      <ul>
+        <li>Numerical analysis of the proposed configuration.</li>
+        <li>Parametric study of the relevant aerodynamic and design variables.</li>
+        <li>Interpretation of the simulation results.</li>
+        <li>Contribution to the technical research documentation.</li>
+      </ul>
+    </article>
+    <div class="projects">
+      <p class="mono rv">Projects</p>
+      <article class="proj-card rv">
+        <h3>Miniature Electro-Aerodynamic Wing (Ionic Propulsion)</h3>
+        <span class="mono">AIT major project</span>
+        <p>Designed a lightweight ion-propulsion wing for low-speed UAVs and studied thrust, power use and feasibility. Built a prototype and documented the findings.</p>
+      </article>
+      <article class="proj-card rv">
+        <h3>Aerodynamic Design and Stabilizer Optimization of a Commercial Aircraft</h3>
+        <span class="mono">AIT minor project</span>
+        <p>Modeled the stabilizer in CATIA V5 and analyzed it in ANSYS Fluent. Improved lift-to-drag by iterating on Cp, Cl and Cd across angles of attack.</p>
+      </article>
+      <article class="proj-card rv">
+        <h3>LMR UAV Frame Development</h3>
+        <span class="mono">Okulo Aerospace</span>
+        <p>Modeled a lightweight multi-rotor frame with aerodynamic efficiency in mind. Designed supporting brackets and prepared BOMs for in-house prototyping.</p>
+      </article>
+    </div>
+  </div>
+
+  <h3 class="net-title rv">Hands-on knowledge</h3>
+  <div class="hands">
+    <div class="hand rv"><b>3D printing G-code generation</b><span>Dr. Ambedkar Institute of Technology</span></div>
+    <div class="hand rv"><b>Fluid analysis on NACA profiles</b><span>Dr. Ambedkar Institute of Technology</span></div>
+    <div class="hand rv"><b>STK for satellite tracking</b><span>Dr. Ambedkar Institute of Technology</span></div>
+    <div class="hand rv"><b>Hot wire foam cutting G-code</b><span>Okulo Aerospace</span></div>
+    <div class="hand rv"><b>Prompting</b><span>Comfortable using AI to research, draft and prototype faster</span></div>
+  </div>
+</section>
+
+<section id="growth">
+  <div class="sec-head rv">
+    <p class="mono">Trajectory</p>
+    <h2>How my work grew, month by month</h2>
+    <p>Select a point to see what moved it.</p>
+  </div>
+  <div class="chart-card rv">
+    <div>
+      <svg id="growth-svg" viewBox="0 0 640 320" role="img" aria-label="Line chart of self-assessed independence from month 1 to month 5, rising from 2 to 8 out of 10, with month 6 as a target of 9."></svg>
+    </div>
+    <div class="readout" id="readout" aria-live="polite"></div>
+  </div>
+  <p class="chart-note rv">Score is self-assessed: how independently I worked that month, from 1 (learning everything) to 10 (owning the task end to end). Month 6 is a target.</p>
+</section>
+
+<section id="learned">
+  <div class="sec-head rv">
+    <p class="mono">At the company</p>
+    <h2>What I learned and what I delivered</h2>
+    <p>One focus each month. The tag on each card shows whether it was learning or work I contributed.</p>
+  </div>
+  <div class="rail" id="rail">
+    <article class="m rv">
+      <div class="m-top"><h3>Engine understanding and PLATON overview</h3><span class="mono">Month 1</span></div>
+      <ul>
+        <li>Got to know the engine, its components and how they fit together.</li>
+        <li>Took a first walk through PLATON and the engineering workflows around it.</li>
+      </ul>
+      <div class="tags"><span class="tag">Engine basics</span><span class="tag">PLATON</span><span class="status" style="margin-left:auto">Learned</span></div>
+    </article>
+    <article class="m rv">
+      <div class="m-top"><h3>PLATON integration: optional and substitute parts</h3><span class="mono">Month 2</span></div>
+      <ul>
+        <li>Integrated optional parts and substitute components for an A-part-number series of valve fittings and other turbocharger components.</li>
+        <li>Released the updated geometry to KEM.</li>
+        <li>Aligned each substitute component with the position of the original.</li>
+      </ul>
+      <div class="tags"><span class="tag">PLATON</span><span class="tag">KEM</span><span class="tag">Valve fittings</span><span class="tag">Turbocharger</span><span class="status" style="margin-left:auto">Contributed · released to KEM</span></div>
+    </article>
+    <article class="m rv">
+      <div class="m-top"><h3>Table drawings for valve fittings</h3><span class="mono">Month 3</span></div>
+      <ul>
+        <li>Created a table drawing covering two different valve-fitting geometries that share the same machined parts.</li>
+        <li>Learned what a drawing has to state so that one sheet serves both variants.</li>
+      </ul>
+      <div class="tags"><span class="tag">Table drawings</span><span class="tag">Valve fitting</span><span class="tag">Machining</span><span class="status" style="margin-left:auto">Contributed · drawing created</span></div>
+    </article>
+    <article class="m rv">
+      <div class="m-top"><h3>Homologation drawings</h3><span class="mono">Month 4</span></div>
+      <ul>
+        <li>Worked on homologation drawings for the charge air housing, the airflow sensor and the VCP.</li>
+        <li>Understood the documentation and requirements behind engine approval.</li>
+      </ul>
+      <div class="tags"><span class="tag">Homologation</span><span class="tag">Charge air housing</span><span class="tag">Airflow sensor</span><span class="tag">VCP</span><span class="status" style="margin-left:auto">Contributed · drawings worked</span></div>
+    </article>
+    <article class="m now rv">
+      <div class="m-top"><h3>OM470 crankcase cleanliness area calculation</h3><span class="mono">Month 5 · now</span></div>
+      <ul>
+        <li>Working on the crankcase cleanliness area calculation for the OM470 engine.</li>
+        <li>Learning the cleanliness assessment requirements and how they apply to engine design and validation.</li>
+      </ul>
+      <div class="tags"><span class="tag">OM470</span><span class="tag">Cleanliness</span><span class="status now" style="margin-left:auto">Contributed · in progress</span></div>
+    </article>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="sec-head rv">
+    <p class="mono">College to company</p>
+    <h2>Where my college knowledge paid off</h2>
+    <p>Three places where what I learned on campus made real work faster and cleaner.</p>
+  </div>
+  <div class="three">
+    <article class="pv rv">
+      <span class="mono">1 · 3D modeling</span>
+      <p><b>From college</b> Hands-on modeling in NX, CATIA V5 and SolidWorks.</p>
+      <p><b class="t">At HDEP</b> Took over the NX tree structure more efficiently.</p>
+    </article>
+    <article class="pv rv">
+      <span class="mono">2 · Spatial sense</span>
+      <p><b>From college</b> Years of building and positioning parts in 3D.</p>
+      <p><b class="t">At HDEP</b> Corrected the TRAFO of parts so substitutes sit where the originals do.</p>
+    </article>
+    <article class="pv rv">
+      <span class="mono">3 · GD&amp;T</span>
+      <p><b>From college</b> Drawing practice with GD&amp;T at Okulo Aerospace.</p>
+      <p><b class="t">At HDEP</b> Generated the table drawings in good time and with clear intent.</p>
+    </article>
+  </div>
+  <h3 class="net-title rv">What I carried over, and where I used it</h3>
+  <div class="net rv" id="net">
+    <svg id="net-svg" aria-hidden="true"></svg>
+    <div class="net-col" id="net-left"><span class="mono">From college</span></div>
+    <div class="net-col" id="net-right"><span class="mono">At HDEP</span></div>
+  </div>
+</section>
+
+<section id="pivot">
+  <div class="sec-head rv">
+    <p class="mono">Aircraft to truck</p>
+    <h2>Same physics, a longer road</h2>
+    <p>Same fundamentals. Three things change on the road.</p>
+  </div>
+  <div class="three">
+    <article class="pv rv">
+      <span class="mono">1 · Duty cycle</span>
+      <p><b>Aircraft</b> Hours inside a narrow envelope of climb, cruise and descent.</p>
+      <p><b class="t">Truck</b> Years of stop-start, hills and heavy load.</p>
+    </article>
+    <article class="pv rv">
+      <span class="mono">2 · Design driver</span>
+      <p><b>Aircraft</b> Weight. Every gram counts.</p>
+      <p><b class="t">Truck</b> Durability and cost per kilometre.</p>
+    </article>
+    <article class="pv rv">
+      <span class="mono">3 · Approval</span>
+      <p><b>Aircraft</b> Airworthiness certification.</p>
+      <p><b class="t">Truck</b> Homologation and emissions type approval.</p>
+    </article>
+  </div>
+  <div class="stories">
+    <article class="story rv">
+      <span class="mono">My story · aerospace meets trucks</span>
+      <h3>Why aerospace and truck physics work well together</h3>
+      <p>I started on the aerospace side: modeling a stabilizer in CATIA V5, running airflow in ANSYS Fluent and chasing every gram in an ionic-propulsion wing. Then I joined HDEP and met an engine that has to run for years, not hours. What surprised me was how familiar it felt. Airflow still decides how well things work, whether it is air over a wing or charge air moving through a housing and past an airflow sensor. The jet-engine fundamentals I studied gave me a head start with the OM470, and the aerospace habit of questioning every number fits homologation, where every drawing has to prove itself. Aerospace taught me to design light and precise. Trucks are teaching me to design tough and dependable. I'm becoming an engineer who can think in both.</p>
+    </article>
+    <article class="story warm rv">
+      <span class="mono">My story · classroom to cubicle</span>
+      <h3>How my studies show up in my daily work</h3>
+      <p>Some things I learned for exams have quietly become everyday tools. The hours I spent modeling in NX, CATIA V5 and SolidWorks mean I can read an NX tree structure the way I once read a textbook. GD&amp;T, which I first practiced preparing drawings at Okulo Aerospace, helped me finish the valve-fitting table drawings with confidence. When a TRAFO looked off, my 3D-modeling instincts spotted it. Each small win makes the work more exciting. I no longer study to pass, I study to solve the next problem on my desk. Years of anchoring events and public speaking help too: explaining my work to colleagues and suppliers feels natural, and it's a part of the job I enjoy as much as the CAD.</p>
+    </article>
+  </div>
+</section>
+
+<section id="next">
+  <div class="sec-head rv">
+    <p class="mono">Scale-up and goals</p>
+    <h2>Where I'm headed, step by step</h2>
+    <p>How I plan to grow from a graduate who contributes into an engineer who owns the work.</p>
+  </div>
+  <div class="next-grid">
+    <article class="step now rv">
+      <span class="mono" style="color:var(--warm)">Now · Months 5–6</span>
+      <h3>Finish OM470 and hand over well</h3>
+      <p>Complete the cleanliness area calculation, write the method down so it can be repeated, walk the team through it and apply their feedback.</p>
+    </article>
+    <article class="step rv">
+      <span class="mono">Next 12 months</span>
+      <h3>Deepen the craft</h3>
+      <p>Take DFM, GD&amp;T, casting, CFD and FEA from basic toward intermediate, and own small design tasks end to end.</p>
+    </article>
+    <article class="step rv">
+      <span class="mono">Long term</span>
+      <h3>Lead with both worlds in mind</h3>
+      <p>Grow into an engine-component engineer who owns design decisions and works confidently with suppliers and cross-functional teams, drawing on both aerospace and truck thinking.</p>
+    </article>
+  </div>
+  <article class="explore rv">
+    <span class="mono">Exploring · share what I build</span>
+    <h3>Generating 3D models with agentic AI and MCP</h3>
+    <p>I am exploring AI tools that generate 3D models using agentic AI and MCP. I will build a small working prototype and share it with the team.</p>
+  </article>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <h2>Thank you for reading my journey.</h2>
+  <p>I'm grateful to Team HDEP for the guidance, trust and opportunities of these first months. I'd love to hear your thoughts, questions or feedback, and I look forward to learning, contributing and growing with the team.</p>
+  <a class="top-link" href="#home">Back to top ↑</a>
+</footer>
+
+<script>
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+  /* ---------- hero network ---------- */
+  var cv = document.getElementById('net-bg'), cx = cv.getContext('2d'), nodes = [], W = 0, H = 0, dpr = 1;
+  function sizeCanvas() {
+    var r = cv.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.max(18, Math.min(60, Math.round(W * H / 14000)));
+    nodes = [];
+    for (var i = 0; i < n; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 });
+  }
+  function frame() {
+    var col = cssVar('--accent');
+    cx.clearRect(0, 0, W, H);
+    for (var i = 0; i < nodes.length; i++) {
+      var a = nodes[i];
+      if (!reduced) {
+        a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > W) a.vx *= -1;
+        if (a.y < 0 || a.y > H) a.vy *= -1;
+      }
+      for (var j = i + 1; j < nodes.length; j++) {
+        var b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 130) {
+          cx.globalAlpha = (1 - d / 130) * .22;
+          cx.strokeStyle = col; cx.lineWidth = 1;
+          cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
+        }
+      }
+      cx.globalAlpha = .35; cx.fillStyle = col;
+      cx.beginPath(); cx.arc(a.x, a.y, 2, 0, 6.2832); cx.fill();
+    }
+    cx.globalAlpha = 1;
+    if (!reduced) requestAnimationFrame(frame);
+  }
+  sizeCanvas(); frame();
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { sizeCanvas(); if (reduced) frame(); }, 150); });
+
+  /* ---------- growth chart ---------- */
+  var data = [
+    { m: 'M1', v: 2, t: 'Engine understanding and PLATON', n: 'Everything was new: the engine, its components and the PLATON workflow.' },
+    { m: 'M2', v: 5, t: 'PLATON integration and KEM release', n: 'First hands-on delivery. Added optional and substitute parts for valve fittings and turbocharger components, released them to KEM and aligned them with the originals.' },
+    { m: 'M3', v: 6, t: 'Valve-fitting table drawings', n: 'Created a table drawing for two valve-fitting geometries that share the same machined parts.' },
+    { m: 'M4', v: 7, t: 'Homologation drawings', n: 'Worked on homologation drawings for the charge air housing, airflow sensor and VCP.' },
+    { m: 'M5', v: 8, now: true, t: 'OM470 cleanliness area', n: 'Working on the crankcase cleanliness area calculation with growing independence.' },
+    { m: 'M6', v: 9, t: 'Target', n: 'Finish the calculation, document the method and share a working AI modelling prototype.', proj: true }
+  ];
+  var svg = document.getElementById('growth-svg'), NS = 'http://www.w3.org/2000/svg';
+  var L = 40, R = 24, T = 20, B = 40, CW = 640, CH = 320;
+  function X(i) { return L + i * (CW - L - R) / (data.length - 1); }
+  function Y(v) { return CH - B - (v / 10) * (CH - T - B); }
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
+  [0, 2, 4, 6, 8, 10].forEach(function (v) {
+    el('line', { x1: L, x2: CW - R, y1: Y(v), y2: Y(v), 'class': 'grid-l' });
+    var t = el('text', { x: L - 10, y: Y(v) + 4, 'text-anchor': 'end', 'class': 'axis-t' }); t.textContent = v;
+  });
+  data.forEach(function (d, i) {
+    var t = el('text', { x: X(i), y: CH - 12, 'text-anchor': 'middle', 'class': 'axis-t' }); t.textContent = d.m;
+  });
+  var solid = data.slice(0, 5), pts = solid.map(function (d, i) { return X(i) + ',' + Y(d.v); });
+  el('polyline', { points: pts.join(' '), pathLength: 1, 'class': 'gpath' });
+  el('line', { x1: X(4), y1: Y(8), x2: X(5), y2: Y(9), 'class': 'gproj' });
+  var ro = document.getElementById('readout'), groups = [], LATEST = 4; // latest completed month; M6 is a target
+  function show(i) {
+    var d = data[i];
+    ro.className = 'readout' + (d.proj ? ' proj' : '');
+    ro.innerHTML = '<div class="ro-top"><span class="mono">' + (d.proj ? 'Month 6 · target' : 'Month ' + (i + 1)) + '</span>' + (d.now ? '<span class="pill live">In progress</span>' : '') + '</div><h3></h3><div class="score">' + d.v + '<small> / 10</small></div><p></p>';
+    ro.querySelector('h3').textContent = d.t; ro.querySelector('p').textContent = d.n;
+    groups.forEach(function (g, k) { g.classList.toggle('on', k === i); });
+  }
+  data.forEach(function (d, i) {
+    var g = el('g', { 'class': 'pt' + (d.proj ? ' proj' : '') + (d.now ? ' now' : ''), tabindex: 0, role: 'button', 'aria-label': d.m + ' ' + d.t + ', ' + d.v + ' out of 10' });
+    el('circle', { cx: X(i), cy: Y(d.v), r: 16, fill: 'transparent' }, g);
+    el('circle', { cx: X(i), cy: Y(d.v), r: 6, 'class': 'dot' }, g);
+    el('circle', { cx: X(i), cy: Y(d.v), r: 13, 'class': 'ring' }, g);
+    g.addEventListener('mouseenter', function () { show(i); });
+    g.addEventListener('focus', function () { show(i); });
+    g.addEventListener('click', function () { show(i); });
+    groups.push(g);
+  });
+  show(LATEST);
+
+  /* ---------- skills network ---------- */
+  var left = ['3D modeling', 'GD&T', 'Aerodynamics and thermodynamics', 'Parametric simulation', 'Technical documentation'];
+  var right = ['NX tree structure', 'TRAFO correction', 'Table drawings', 'Homologation drawings', 'Crankcase cleanliness area', 'Engine architecture'];
+  var links = [[0, 0], [0, 1], [1, 2], [1, 3], [2, 3], [2, 5], [3, 4], [4, 2], [4, 3]];
+  var net = document.getElementById('net'), nsvg = document.getElementById('net-svg'), chips = { l: [], r: [] }, paths = [];
+  function mk(list, host, side) {
+    list.forEach(function (txt, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = txt;
+      b.addEventListener('mouseenter', function () { hl(side, i); });
+      b.addEventListener('focus', function () { hl(side, i); });
+      b.addEventListener('mouseleave', clr); b.addEventListener('blur', clr);
+      host.appendChild(b); chips[side].push(b);
+    });
+  }
+  mk(left, document.getElementById('net-left'), 'l'); mk(right, document.getElementById('net-right'), 'r');
+  function hl(side, i) {
+    net.classList.add('hov');
+    paths.forEach(function (p) { p.el.classList.toggle('on', p.l[side === 'l' ? 0 : 1] === i); });
+    chips.l.forEach(function (c, k) { c.classList.toggle('on', paths.some(function (p) { return p.el.classList.contains('on') && p.l[0] === k; })); });
+    chips.r.forEach(function (c, k) { c.classList.toggle('on', paths.some(function (p) { return p.el.classList.contains('on') && p.l[1] === k; })); });
+  }
+  function clr() { net.classList.remove('hov'); paths.forEach(function (p) { p.el.classList.remove('on'); }); chips.l.concat(chips.r).forEach(function (c) { c.classList.remove('on'); }); }
+  function drawNet() {
+    nsvg.innerHTML = ''; paths = [];
+    var o = net.getBoundingClientRect();
+    links.forEach(function (l) {
+      var a = chips.l[l[0]].getBoundingClientRect(), b = chips.r[l[1]].getBoundingClientRect();
+      var x1 = a.right - o.left, y1 = a.top + a.height / 2 - o.top, x2 = b.left - o.left, y2 = b.top + b.height / 2 - o.top, mx = (x1 + x2) / 2;
+      var p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', 'M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2);
+      p.setAttribute('pathLength', 1); p.setAttribute('class', 'lnk');
+      nsvg.appendChild(p); paths.push({ el: p, l: l });
+    });
+  }
+  drawNet();
+  window.addEventListener('resize', drawNet);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawNet);
+
+  /* ---------- play animations when scrolled into view (resting state is fully visible) ---------- */
+  var targets = [].slice.call(document.querySelectorAll('.rv, #rail, #net, .gpath, .garea, .gproj'));
+  if ('IntersectionObserver' in window && !reduced) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('play'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    targets.forEach(function (t) { if (!t.classList.contains('play')) io.observe(t); });
+  }
+
+  /* ---------- quiet cursor ---------- */
+  if (window.matchMedia('(pointer: fine)').matches && !reduced) {
+    var c = document.createElement('div'); c.className = 'cur'; document.body.appendChild(c);
+    var tx = -50, ty = -50, px = -50, py = -50;
+    document.addEventListener('mousemove', function (e) { tx = e.clientX; ty = e.clientY; });
+    document.addEventListener('mouseover', function (e) { c.classList.toggle('big', !!e.target.closest('a, button, .pt')); });
+    (function loop() { px += (tx - px) * .22; py += (ty - py) * .22; c.style.transform = 'translate(' + px + 'px,' + py + 'px)'; requestAnimationFrame(loop); })();
+  }
+})();
+</script>
+
+</body></html>
